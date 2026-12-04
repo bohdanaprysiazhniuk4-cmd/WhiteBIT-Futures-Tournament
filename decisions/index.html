@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пояснення рішень · Futures Trading Tournament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--card:#141417;--line:rgba(255,255,255,.09);--text:#f4f4f5;--muted:#a1a1aa;--dim:#8a8a93;--lime:#ddf218;--ind:#8fa2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--lime)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+header.top{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font:500 13px/18px Inter;color:var(--lime);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 44px/52px Inter;letter-spacing:-.01em;margin:12px 0 16px;max-width:780px}
+.lead{font-size:18px;line-height:28px;color:#d4d4d8;max-width:760px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.links a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:100px;border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:600;font-size:14px;background:var(--card)}
+.links a.primary{background:var(--lime);color:#09090b;border-color:transparent}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(9,9,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:14px;padding-bottom:14px}
+nav.toc a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+nav.toc a:hover{color:#fff}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font:700 30px/38px Inter;margin-bottom:12px}
+h3{font:600 19px/26px Inter;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:28px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:900px;font-size:14px;line-height:21px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+thead th{background:#111114;font-weight:600;color:#fff;position:sticky;top:0}
+thead th small{display:block;font-weight:400;color:var(--dim);font-size:12px}
+tbody th{font-weight:600;color:#fff;width:150px;background:#0e0e11}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td{color:#d4d4d8}
+td b{color:#fff;font-weight:600}
+.chg{color:var(--lime);font-weight:600}
+.same{color:var(--dim)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p{color:#c8c8cf;font-size:15px;line-height:24px}
+.card .why{margin-top:10px;font-size:14px;color:var(--muted)}
+.card .why b{color:#fff}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#09090b;font:700 12px/1 Inter;margin-right:10px;vertical-align:2px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pill{display:inline-block;padding:2px 10px;border-radius:100px;background:rgba(221,242,24,.12);color:var(--lime);font-size:12px;font-weight:600;margin-bottom:10px}
+.pill.v2{background:rgba(143,162,255,.14);color:var(--ind)}
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:10px}
+ul.clean li{padding-left:20px;position:relative;color:#d4d4d8}
+ul.clean li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+code{font:500 13px/1 ui-monospace,Menlo,monospace;background:#1c1c20;padding:3px 7px;border-radius:6px;color:#e4e4e7}
+footer{padding:40px 0 64px;color:var(--dim);font-size:13px}
+@media (max-width:860px){.grid,.three{grid-template-columns:1fr}h1{font-size:34px;line-height:42px}.wrap{padding:0 20px}section{padding:48px 0}}
+.lang{position:fixed;top:16px;right:16px;z-index:20;display:flex;gap:2px;padding:4px;border-radius:100px;background:rgba(20,20,23,.92);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.lang button{height:32px;min-width:44px;padding:0 12px;border-radius:100px;border:0;background:none;color:var(--muted);font:600 13px/1 Inter;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--lime);color:#09090b}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language / Мова"><button type="button" data-set-l="uk" aria-pressed="true">UA</button><button type="button" data-set-l="en" aria-pressed="false">EN</button></div>
+<div data-l="uk" lang="uk">
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Тестове завдання · Junior UX/UI · WhiteBIT</p>
+    <h1>Futures Trading Tournament: пояснення дизайн-рішень</h1>
+    <p class="lead">Одна сторінка, яка підлаштовується під того, хто на неї дивиться. Тут пояснено, що змінюється в кожному з трьох станів користувача з ТЗ і чому, а також ключові рішення щодо структури, даних і анімацій.</p>
+    <div class="links">
+      <a class="primary" href="../" target="_blank" rel="noopener" data-link="v1">Відкрити лендинг (Variant 1)</a>
+      <a href="../v2/" target="_blank" rel="noopener" data-link="v2">Variant 2</a>
+      <a href="../" target="_blank" rel="noopener" data-link="joined">Стани: панель унизу лендингу</a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Зміст"><div class="wrap">
+  <a href="#style">Візуальний стиль</a><a href="#states">Три стани</a><a href="#matrix">Що змінюється</a><a href="#cta">CTA</a><a href="#decisions">Рішення</a>
+</div></nav>
+
+<main>
+<section id="style">
+  <div class="wrap">
+    <h2>Візуальний стиль</h2>
+    <p class="sub">Обидва варіанти мають однаковий контент, стани й логіку, але різну візуальну подачу.</p>
+    <div class="grid">
+      <div class="card"><span class="pill">Variant 1</span><h3>Стиль WhiteBIT</h3><p>Ґрунтується на фірмовому стилі WhiteBIT: темна тема, лаймовий акцент #DDF218, їхня типографіка та компоненти. Так лендинг виглядає рідним для продукту WhiteBIT і показує, що я можу працювати в наявній дизайн-системі компанії.</p><p class="why"><b>Hero:</b> Відео з монетами, що падають у руку, Lime Accent WhiteBIT. Були додані задля показу можливості та мотивації користувача взяти участь і виграти приз.</p></div>
+      <div class="card"><span class="pill v2">Variant 2</span><h3>Власний продуктовий напрям</h3><p>Самостійний, технологічніший напрям у синьо-фіолетовій гамі. Показує, що окрім відтворення бренду я можу запропонувати власне рішення з акцентом на персоналізації та відчутті живого змагання.</p><p class="why"><b>Hero:</b> живий топ-5 і сповіщення поверх 1-го місця «This could be you» роблять приз особистою метою. Розподіл призів стовпчиками, кроки участі як картки, що накладаються при прокрутці.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="states">
+  <div class="wrap">
+    <h2>Три стани користувача</h2>
+    <p class="sub">Кожен стан має одну головну задачу. Під неї підлаштовуються hero, головна кнопка, особиста картка в лідерборді, блок «How to participate» і перше відкрите питання FAQ.</p>
+    <div class="three">
+      <div class="card"><span class="pill">1 · Not logged in</span><h3>Пояснити і привести до входу</h3><p>Гість бачить, що це за турнір, скільки можна виграти (500 USDT, 30 призових місць) і як виглядає таблиця. Усі кнопки дії ведуть на окрему сторінку входу, як на whitebit.com, а «Sign up» у кроці 1 веде на реєстрацію.</p></div>
+      <div class="card"><span class="pill">2 · Logged in, not joined</span><h3>Зробити Join очевидним кроком</h3><p>Кнопка в hero змінюється на «Join», у лідерборді з'являється картка «You're not ranked yet» з тією ж кнопкою, а в «How to participate» перші кроки позначені як пройдені. Таблицю лідерів користувач бачить повністю, щоб розуміти, з ким змагатиметься.</p></div>
+      <div class="card"><span class="pill">3 · Joined</span><h3>Показати прогрес і наступний крок</h3><p>У hero над кнопкою з'являються місце (#18), обсяг і поточний приз. У лідерборді закріплений рядок користувача і картка з прогресом до наступного призового рівня. Головна дія тепер «Trade futures», а «Joined» став статусом.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="matrix">
+  <div class="wrap">
+    <h2>Що лишається, що змінюється, що зникає</h2>
+    <p class="sub">Відповідь на питання з ТЗ по кожному блоку сторінки. Четвертий стан «Ended» доданий понад ТЗ, щоб показати, як сторінка живе після завершення турніру.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Блок</th><th>1 · Not logged in</th><th>2 · Logged in</th><th>3 · Joined</th><th>Ended<small>додатковий стан</small></th></tr></thead>
+        <tbody>
+          <tr><th>Header</th><td>Кнопка <b>Log in</b></td><td class="chg">Аватар і нікнейм замість кнопки, у меню Log out</td><td class="chg">Аватар, нікнейм і місце #18, у меню Log out</td><td>Як у відповідного користувача</td></tr>
+          <tr><th>Hero: пілюля</th><td class="same">Дати акції 23.10 — 10.11.2026</td><td class="same">Дати акції</td><td class="chg">Таймер «Ends in 8d 14h 22m»</td><td class="chg">«Tournament ended · 10.11.2026»</td></tr>
+          <tr><th>Hero: заголовок</th><td class="same">YOUR FUTURES TOURNAMENT ON WHITEBIT</td><td class="same">Без змін</td><td class="same">Без змін</td><td class="chg">TOURNAMENT RESULTS</td></tr>
+          <tr><th>Hero: кнопки</th><td><b>Log in</b> + View leaderboard</td><td class="chg"><b>Join</b> + See prizes</td><td class="chg"><b>Trade futures</b> + статус ✓ Joined</td><td class="chg"><b>All competitions</b></td></tr>
+          <tr><th>Hero: дані</th><td class="same">—</td><td class="same">—</td><td class="chg">З'являються: місце, обсяг, поточний приз</td><td>Variant 1: топ-3 переможців</td></tr>
+          <tr><th>Картки призів і розподіл</th><td class="same">Однакові для всіх станів</td><td class="same">Без змін</td><td class="chg">Позначено «You're here» на крапці #18 і на рівні «16–20»</td><td class="chg">Заголовки стають підсумковими: «Tournament in numbers», «How prizes were awarded»</td></tr>
+          <tr><th>Лідерборд: таблиця</th><td class="same">Топ-10 на сторінку, 3 сторінки</td><td class="same">Без змін</td><td class="chg">Закріплений рядок #18 під таблицею, «···» позначає пропущені місця</td><td class="chg">«Final standings», без «2 min ago»</td></tr>
+          <tr><th>Лідерборд: особиста картка</th><td>«Your spot could be here» + Log in</td><td class="chg">«You're not ranked yet» + Join</td><td class="chg">Місце, обсяг, скільки лишилось до топ-15 + Trade futures</td><td class="chg">Winner: місце, приз, статус «Pending»; Participant: #42; Guest: «This tournament has ended»</td></tr>
+          <tr><th>How to participate<br><small style="font-weight:400;color:#8a8a93">у Variant 2 пройдені кроки лежать картками позаду поточного</small></th><td>Усі 4 кроки, на кроці 1 кнопка Sign up</td><td class="chg">Кроки 1–2 пройдені, на кроці 3 кнопка Join</td><td class="chg">Кроки 1–3 пройдені, крок 4 Trade активний</td><td class="chg">Замінюється на «How prizes are credited», 3 кроки без кнопок</td></tr>
+          <tr><th>FAQ: що відкрите першим</th><td>Коли починає рахуватися обсяг</td><td class="chg">Чи рахуються угоди до приєднання</td><td class="chg">Як часто оновлюється прогрес</td><td class="chg">Коли оголосять результати</td></tr>
+          <tr><th>Footer</th><td class="same">Однаковий</td><td class="same">Однаковий</td><td class="same">Однаковий</td><td class="same">Однаковий</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span><span class="chg">Лаймовим</span> позначено те, що змінюється порівняно з першим станом</span><span><span class="same">Сірим</span> те, що лишається</span></p>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="wrap">
+    <h2>Чому в стані Joined кнопка не «Joined»</h2>
+    <p class="sub">ТЗ дозволяє вирішити, що робить CTA третього стану і чи це взагалі кнопка.</p>
+    <div class="grid">
+      <div class="card"><h3>Рішення</h3><p>«Joined» показано як статус з галочкою поруч із кнопкою, а сама головна кнопка стала <b>Trade futures</b>.</p></div>
+      <div class="card"><h3>Чому</h3><p>Кнопка «Joined» нічого не робить, а користувачу в цьому стані потрібна одна дія: набирати обсяг. Статус відповідає на «чи я вже в турнірі?», кнопка на «що робити далі?». Так кожен стан має рівно одну головну дію: Log in → Join → Trade futures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="decisions">
+  <div class="wrap">
+    <h2>Ключові рішення</h2>
+    <p class="sub">Що зроблено і навіщо.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="num">1</span>Таблиця по 10 рядків</h3><p>У таблиці 10 учасників на сторінку і 3 сторінки замість 15 і 2.</p><p class="why"><b>Навіщо:</b> щоб таблиця разом із пагінацією і закріпленим рядком користувача вміщалась в один екран десктопа, а не обрізалась внизу.</p></div>
+      <div class="card"><h3><span class="num">2</span>Закріплений рядок користувача</h3><p>Коли користувач у рейтингу, але не на поточній сторінці, його рядок закріплений під таблицею, а «···» показує пропущені місця.</p><p class="why"><b>Навіщо:</b> головне питання учасника «де я?», і на нього не треба відповідати перегортанням сторінок.</p></div>
+      <div class="card"><h3><span class="num">3</span>Одне джерело даних</h3><p>Таблиця, подіум «Top traders», картка користувача, статистика в hero і міні-рейтинг Variant 2 беруть цифри з одного масиву.</p><p class="why"><b>Навіщо:</b> на сторінці ніде не може бути двох різних значень для одного учасника.</p></div>
+      <div class="card"><h3><span class="num">4</span>Вхід на окремій сторінці, як на whitebit.com</h3><p>Log in і Sign up у незалогіненому стані ведуть на окрему сторінку входу або реєстрації, а після неї користувач повертається на лендинг уже залогіненим. У меню акаунта в хедері є Log out.</p><p class="why"><b>Навіщо:</b> так працює whitebit.com, і CTA першого стану «веде до авторизації», як у ТЗ. Сторінка в прототипі не просить email і пароль: справжній вхід відбувається на whitebit.com.</p></div>
+      <div class="card"><h3><span class="num">5</span>Картки призів вміщаються в екран</h3><p>Заголовок і всі чотири картки призів видно одночасно на десктопі (від 1024 px, екран 800 px заввишки і більше).</p><p class="why"><b>Навіщо:</b> головні цифри (500 USDT, 30 переможців, VIP, TradingView) зчитуються одним поглядом.</p></div>
+      <div class="card"><h3><span class="num">6</span>30 переможців як 30 крапок</h3><p>Кожна крапка це призове місце: грошові, VIP і TradingView мають різний колір, при наведенні видно місце і приз.</p><p class="why"><b>Навіщо:</b> «30 people» стає відчутним, а в стані Joined видно власне місце серед призових.</p></div>
+      <div class="card"><h3><span class="num">7</span>Анімації з метою</h3><p>Поява блоків при прокрутці, призи, що підсвічуються по черзі, лічильники і рух у hero. Усе на transform та opacity, з підтримкою prefers-reduced-motion.</p><p class="why"><b>Навіщо:</b> анімація веде погляд від головного до деталей і не гальмує сторінку, як вимагає ТЗ.</p></div>
+      <div class="card"><h3><span class="num">8</span>Коротший заголовок у Tournament overview</h3><p>У ТЗ заголовок «Join our trading tournament: trade futures, increase your volume and grab great prizes!». На сторінці лишилось «Trade futures, increase your volume and grab great prizes!».</p><p class="why"><b>Навіщо:</b> повний заголовок задовгий і майже дослівно повторює підзаголовок hero. Над ним уже стоїть лейбл «Futures Trading Giveaway», тож початок «Join our trading tournament» передає саме лейбл.</p></div>
+      <div class="card"><h3><span class="num">9</span>Навігація за змістом</h3><p>У меню About, Prizes, Leaderboard, How to join, FAQ: кожен пункт веде на свою секцію, включно з розподілом призів.</p><p class="why"><b>Навіщо:</b> назви кажуть, що людина знайде, а «How to join» одразу натякає на дію.</p></div>
+      <div class="card"><h3><span class="num">10</span>Адаптивність</h3><p>Перевірено на 1440, 1280, 1024, 834, 768 і 375 px. На мобайлі розподіл призів стає вертикальним списком, таблиця стає карткою з рядками, кнопки в hero на всю ширину.</p><p class="why"><b>Навіщо:</b> на телефоні нічого не прокручується вбік і не налазить.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">Bohdana Prysiazhniuk · тестове завдання Junior UX/UI для WhiteBIT · 2026</div></footer>
+</div>
+<div data-l="en" lang="en" hidden>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Test assignment · Junior UX/UI · WhiteBIT</p>
+    <h1>Futures Trading Tournament: design decisions</h1>
+    <p class="lead">One page that adapts to whoever is looking at it. This page explains what changes in each of the three user states from the brief and why, plus the key decisions on structure, data and motion.</p>
+    <div class="links">
+      <a class="primary" href="../" target="_blank" rel="noopener" data-link="v1">Open the landing page (Variant 1)</a>
+      <a href="../v2/" target="_blank" rel="noopener" data-link="v2">Variant 2</a>
+      <a href="../" target="_blank" rel="noopener" data-link="joined">States: demo panel at the bottom</a>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="Contents"><div class="wrap">
+  <a href="#en-style">Visual style</a><a href="#en-states">Three states</a><a href="#en-matrix">What changes</a><a href="#en-cta">CTA</a><a href="#en-decisions">Decisions</a>
+</div></nav>
+<main>
+<section id="en-style">
+  <div class="wrap">
+    <h2>Visual style</h2>
+    <p class="sub">Both variants share the same content, states and logic, with a different visual direction.</p>
+    <div class="grid">
+      <div class="card"><span class="pill">Variant 1</span><h3>WhiteBIT style</h3><p>Based on WhiteBIT&rsquo;s own brand style: dark theme, the #DDF218 lime accent, their typography and components. This makes the landing feel native to the WhiteBIT product and shows that I can work within the company&rsquo;s existing design system.</p><p class="why"><b>Hero:</b> a video of coins falling into a hand and WhiteBIT&rsquo;s lime accent were added to show the opportunity and motivate users to take part and win a prize.</p></div>
+      <div class="card"><span class="pill v2">Variant 2</span><h3>My own product direction</h3><p>A distinct, more product-led direction in a blue and violet palette. It shows that, beyond reproducing the brand, I can propose my own solution focused on personalisation and a sense of live competition.</p><p class="why"><b>Hero:</b> a live top 5 with a notification over 1st place, &ldquo;This could be you&rdquo;, turns the prize into a personal goal. Prize distribution as bars, participation steps as cards that stack on scroll.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="en-states">
+  <div class="wrap">
+    <h2>Three user states</h2>
+    <p class="sub">Each state has one main job. The hero, the main button, the personal card in the leaderboard, the “How to participate” block and the first open FAQ question all follow it.</p>
+    <div class="three">
+      <div class="card"><span class="pill">1 · Not logged in</span><h3>Explain, then lead to sign-in</h3><p>A visitor sees what the tournament is, what can be won (500 USDT, 30 prize places) and what the standings look like. Every action button leads to a separate sign-in page, like on whitebit.com, and “Sign up” in step 1 leads to registration.</p></div>
+      <div class="card"><span class="pill">2 · Logged in, not joined</span><h3>Make Join the obvious next step</h3><p>The hero button becomes “Join”, the leaderboard shows a “You’re not ranked yet” card with the same button, and the first steps in “How to participate” are marked as done. The user sees the full leaderboard to understand who they will compete with.</p></div>
+      <div class="card"><span class="pill">3 · Joined</span><h3>Show progress and the next step</h3><p>Rank (#18), volume and current prize appear above the button in the hero. The leaderboard pins the user’s row and shows a card with progress to the next prize tier. The main action is now “Trade futures”, and “Joined” is a status.</p></div>
+    </div>
+  </div>
+</section>
+<section id="en-matrix">
+  <div class="wrap">
+    <h2>What stays, what changes, what disappears</h2>
+    <p class="sub">The answer to the brief’s question, block by block. The fourth state, “Ended”, goes beyond the brief to show how the page works after the tournament is over.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Block</th><th>1 · Not logged in</th><th>2 · Logged in</th><th>3 · Joined</th><th>Ended<small>extra state</small></th></tr></thead>
+        <tbody>
+          <tr><th>Header</th><td><b>Log in</b> button</td><td class="chg">Avatar and nickname instead of the button, Log out in the menu</td><td class="chg">Avatar, nickname and rank #18, Log out in the menu</td><td>Same as for that user</td></tr>
+          <tr><th>Hero: pill</th><td class="same">Promo dates 23.10 — 10.11.2026</td><td class="same">Promo dates</td><td class="chg">Countdown “Ends in 8d 14h 22m”</td><td class="chg">“Tournament ended · 10.11.2026”</td></tr>
+          <tr><th>Hero: title</th><td class="same">YOUR FUTURES TOURNAMENT ON WHITEBIT</td><td class="same">No change</td><td class="same">No change</td><td class="chg">TOURNAMENT RESULTS</td></tr>
+          <tr><th>Hero: buttons</th><td><b>Log in</b> + View leaderboard</td><td class="chg"><b>Join</b> + See prizes</td><td class="chg"><b>Trade futures</b> + ✓ Joined status</td><td class="chg"><b>All competitions</b></td></tr>
+          <tr><th>Hero: data</th><td class="same">—</td><td class="same">—</td><td class="chg">Appear: rank, volume, current prize</td><td>Variant 1: top 3 winners</td></tr>
+          <tr><th>Prize cards and distribution</th><td class="same">Same in every state</td><td class="same">No change</td><td class="chg">“You’re here” on dot #18 and on the 16–20 tier</td><td class="chg">Headings turn into a summary: “Tournament in numbers”, “How prizes were awarded”</td></tr>
+          <tr><th>Leaderboard: table</th><td class="same">Top 10 per page, 3 pages</td><td class="same">No change</td><td class="chg">Row #18 pinned under the table, “···” marks the skipped places</td><td class="chg">“Final standings”, no “2 min ago”</td></tr>
+          <tr><th>Leaderboard: personal card</th><td>“Your spot could be here” + Log in</td><td class="chg">“You’re not ranked yet” + Join</td><td class="chg">Rank, volume, volume left to the top 15 + Trade futures</td><td class="chg">Winner: place, prize, “Pending” status; Participant: #42; Guest: “This tournament has ended”</td></tr>
+          <tr><th>How to participate<br><small style="font-weight:400;color:#8a8a93">in Variant 2 finished steps sit as cards behind the current one</small></th><td>All 4 steps, Sign up button in step 1</td><td class="chg">Steps 1–2 done, Join button in step 3</td><td class="chg">Steps 1–3 done, step 4 Trade is active</td><td class="chg">Replaced by “How prizes are credited”, 3 steps without buttons</td></tr>
+          <tr><th>FAQ: opened first</th><td>When volume starts counting</td><td class="chg">Whether trades before joining count</td><td class="chg">How often progress updates</td><td class="chg">When results are announced</td></tr>
+          <tr><th>Footer</th><td class="same">Same</td><td class="same">Same</td><td class="same">Same</td><td class="same">Same</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend"><span><span class="chg">Lime</span> marks what changes compared with the first state</span><span><span class="same">Grey</span> marks what stays</span></p>
+  </div>
+</section>
+<section id="en-cta">
+  <div class="wrap">
+    <h2>Why the Joined button is not “Joined”</h2>
+    <p class="sub">The brief leaves it to the designer to decide what the third-state CTA does, and whether it is a button at all.</p>
+    <div class="grid">
+      <div class="card"><h3>Decision</h3><p>“Joined” is shown as a status with a check mark next to the button, and the main button became <b>Trade futures</b>.</p></div>
+      <div class="card"><h3>Why</h3><p>A “Joined” button does nothing, while a user in this state needs one action: build volume. The status answers “am I in the tournament?”, the button answers “what do I do next?”. So each state has exactly one main action: Log in → Join → Trade futures.</p></div>
+    </div>
+  </div>
+</section>
+<section id="en-decisions">
+  <div class="wrap">
+    <h2>Key decisions</h2>
+    <p class="sub">What was done and why.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="num">1</span>10 rows per page</h3><p>The table shows 10 traders per page across 3 pages instead of 15 across 2.</p><p class="why"><b>Why:</b> so the table, its pager and the user’s pinned row fit one desktop screen instead of being cut off at the bottom.</p></div>
+      <div class="card"><h3><span class="num">2</span>Pinned user row</h3><p>When the user is ranked but not on the current page, their row is pinned under the table, and “···” shows the skipped places.</p><p class="why"><b>Why:</b> a participant’s main question is “where am I?”, and answering it should not require paging.</p></div>
+      <div class="card"><h3><span class="num">3</span>One data source</h3><p>The table, the “Top traders” podium, the personal card, the hero stats and the Variant 2 mini standings all read from one array.</p><p class="why"><b>Why:</b> the page can never show two different numbers for the same trader.</p></div>
+      <div class="card"><h3><span class="num">4</span>Sign-in on a separate page, like whitebit.com</h3><p>Log in and Sign up while logged out lead to a separate sign-in or registration page, which then brings the user back to the landing page logged in. The account menu in the header has Log out.</p><p class="why"><b>Why:</b> this is how whitebit.com works, and the brief says the first-state CTA “leads to authorization”. The prototype page asks for no email or password: real sign-in happens on whitebit.com.</p></div>
+      <div class="card"><h3><span class="num">5</span>Prize cards fit the screen</h3><p>The heading and all four prize cards are visible at once on desktop (from 1024 px wide and 800 px tall).</p><p class="why"><b>Why:</b> the key numbers (500 USDT, 30 winners, VIP, TradingView) read at a glance.</p></div>
+      <div class="card"><h3><span class="num">6</span>30 winners as 30 dots</h3><p>Each dot is a prize place: cash, VIP and TradingView have different colours, and hovering shows the place and prize.</p><p class="why"><b>Why:</b> “30 people” becomes tangible, and in the Joined state the user sees their own place among the prizes.</p></div>
+      <div class="card"><h3><span class="num">7</span>Motion with a purpose</h3><p>Sections appear on scroll, prizes light up in order, counters run and the hero moves. Everything uses transform and opacity and respects prefers-reduced-motion.</p><p class="why"><b>Why:</b> motion guides the eye from the main point to the details without slowing the page down, as the brief asks.</p></div>
+      <div class="card"><h3><span class="num">8</span>Shorter Tournament overview heading</h3><p>The brief’s heading is “Join our trading tournament: trade futures, increase your volume and grab great prizes!”. The page uses “Trade futures, increase your volume and grab great prizes!”.</p><p class="why"><b>Why:</b> the full heading is long and nearly repeats the hero subtitle. The section already has the “Futures Trading Giveaway” label above it, so the label carries the “Join our trading tournament” opening.</p></div>
+      <div class="card"><h3><span class="num">9</span>Navigation by content</h3><p>The menu reads About, Prizes, Leaderboard, How to join, FAQ: each item leads to its own section, including the prize distribution.</p><p class="why"><b>Why:</b> the labels say what people will find, and “How to join” hints at the action.</p></div>
+      <div class="card"><h3><span class="num">10</span>Responsive layout</h3><p>Checked at 1440, 1280, 1024, 834, 768 and 375 px. On mobile the prize distribution becomes a vertical list, the table becomes a card with rows and the hero buttons go full width.</p><p class="why"><b>Why:</b> nothing scrolls sideways or overlaps on a phone.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Bohdana Prysiazhniuk · Junior UX/UI test assignment for WhiteBIT · 2026</div></footer>
+</div>
+<script>
+  // UA / EN switch: ?lang=en, remembered per browser
+  const setL = l => {
+    document.querySelectorAll('[data-l]').forEach(el => el.hidden = el.dataset.l !== l);
+    document.querySelectorAll('[data-set-l]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setL === l)));
+    document.documentElement.lang = l === 'en' ? 'en' : 'uk';
+    document.title = l === 'en' ? 'Design decisions · Futures Trading Tournament' : 'Пояснення рішень · Futures Trading Tournament';
+    try { localStorage.setItem('dd-lang', l); } catch (e) {}
+  };
+  document.querySelectorAll('[data-set-l]').forEach(b => b.addEventListener('click', () => setL(b.dataset.setL)));
+  let l0 = new URLSearchParams(location.search).get('lang');
+  if (!l0) { try { l0 = localStorage.getItem('dd-lang'); } catch (e) {} }
+  setL(l0 === 'en' ? 'en' : 'uk');
+</script>
+
+</body>
+</html>

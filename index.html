@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futures Trading Tournament · WhiteBIT</title>
+<meta name="description" content="Trade futures, increase your volume and win prizes from a 500 USDT pool. 23.10 – 10.11.2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Futures Trading Tournament · WhiteBIT">
+<meta property="og:description" content="Trade futures, increase your volume and win prizes from a 500 USDT pool. 30 winners, 23.10 – 10.11.2026.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#09090b">
+</head>
+<body data-state="guest" data-variant="v1">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<div id="page-wrap"><div id="page">
+<header class="header">
+  <div class="header__inner wrap-64">
+    <a href="#top" class="brand" aria-label="WhiteBIT home"><img src="assets/logo.svg" width="170" height="33" alt="WhiteBIT"></a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#about">About</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#how">How to join</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header__actions">
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+      <button class="btn btn--ghost btn--sm" data-show="guest ended-guest" data-action="login">Log in</button>
+      <button class="btn btn--primary btn--sm hdr-signup" data-show="guest ended-guest" data-action="login" data-mode="signup">Sign up</button>
+      <div class="account" data-show="user joined ended-winner ended-participant">
+        <button type="button" class="user-chip" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu">
+        <span class="user-chip__rank" data-show="joined ended-winner ended-participant" data-me="rank">#18</span>
+        <span class="user-chip__avatar" aria-hidden="true">R</span>
+        <span class="user-chip__name">romanenkos#8816</span>
+          <svg class="user-chip__chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="account__menu" id="account-menu" role="menu" hidden>
+          <p class="account__who">romanenkos#8816</p>
+          <button type="button" role="menuitem" class="account__out" data-action="logout"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5H3.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H6M10.5 11l3-3-3-3M13.5 8H6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Log out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Page sections">
+    <a href="#about">About</a><a href="#prizes">Prizes</a><a href="#leaderboard">Leaderboard</a><a href="#how">How to join</a><a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__media" aria-hidden="true">
+    <video class="hero__video" muted playsinline loop autoplay preload="auto" poster="assets/hero-poster.jpg">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+  </div>
+
+  <div class="hero__content wrap-64">
+    <div class="hero__intro">
+      <p class="pill pill--dates">
+        <span data-show="guest user">23.10 — 10.11.2026</span>
+        <span data-show="ended">Tournament ended · 10.11.2026</span>
+        <span class="pill__ends" data-show="joined"><svg class="pill__icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ends in <b id="ends-in">8d 14h 22m</b></span></span>
+      </p>
+      <h1 class="h1 anim-up"><span data-show="guest user joined">YOUR <span class="lime">FUTURES</span> TOURNAMENT ON WHITEBIT</span><span data-show="ended">TOURNAMENT <span class="lime">RESULTS</span></span></h1>
+
+      <p class="hero__sub anim-up"><span data-show="guest user joined">Join our trading tournament: trade futures, increase your volume and win great prizes!</span><span data-show="ended">Thanks to everyone who traded. See the final standings and how prizes are credited.</span></p>
+
+      <dl class="hero-stats anim-up" data-show="joined">
+        <div><dt>Your rank</dt><dd data-me="rank">#18</dd></div>
+        <div><dt>Your volume</dt><dd><span data-me="vol">15,240.00</span> <small>USDT</small></dd></div>
+        <div><dt>Current prize</dt><dd class="lime" data-me="prize">VIP level 2</dd></div>
+      </dl>
+
+      <div class="hero__actions anim-up">
+        <!-- State 1 -->
+        <button class="btn btn--primary" data-show="guest" data-action="login">Log in</button>
+        <a class="btn btn--ghost" data-show="guest" href="#leaderboard">View leaderboard</a>
+        <!-- State 2 -->
+        <button class="btn btn--primary" data-show="user" data-action="join">Join</button>
+        <a class="btn btn--ghost" data-show="user" href="#prizes">See prizes</a>
+        <!-- State 3: the only action is trading; "Joined" is a status, not a button -->
+        <button type="button" class="btn btn--primary" data-show="joined" data-action="trade">Trade futures</button>
+        <!-- State 4: tournament ended -->
+        <a class="btn btn--primary" data-show="ended" href="https://whitebit.com/trading-competition" target="_blank" rel="noopener">All competitions</a>
+        <span class="status-joined" data-show="joined" role="status">
+          <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Joined
+        </span>
+      </div>
+
+
+      <div class="hero-top3 anim-up" data-show="ended">
+        <p class="hero-top3__title">Winners</p>
+        <ol id="hero-top3"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOURNAMENT OVERVIEW ============ -->
+<section class="rewards" id="about">
+  <div class="rewards__ambient" aria-hidden="true"></div>
+  <div class="wrap-80">
+    <div class="split reveal">
+      <div class="split__head">
+        <p class="label">Futures Trading Giveaway</p>
+        <h2 class="h2"><span data-show="guest user joined">Trade futures, increase your volume and <span class="lime">grab great prizes!</span></span><span data-show="ended">Tournament in <span class="lime">numbers</span></span></h2>
+      </div>
+    </div>
+
+    <div class="rewards__grid">
+      <article class="trace rcard rcard--pool reveal">
+        <div class="rcard__text">
+          <h3 class="rcard__label">PRIZE POOL</h3>
+          <p class="metric"><span class="metric__n" data-count="500">500</span> <span class="metric__u lime">USDT</span></p>
+        </div>
+        <img class="rcard__art art--coins" src="assets/coins-c.webp" alt="" width="750" height="482" decoding="async">
+      </article>
+
+      <div class="rewards__side">
+        <div class="rewards__row">
+          <article class="trace rcard rcard--winners reveal">
+            <div class="rcard__main"><h3 class="rcard__label">WINNERS</h3>
+            <p class="metric"><span class="metric__n" data-count="30">30</span> <span class="metric__u">people</span></p></div>
+            <div class="winners__viz">
+              <div class="dots" role="group" aria-label="30 winner places. Hover or tap a dot to see the prize"></div>
+            </div>
+          </article>
+          <article class="trace rcard rcard--vip reveal">
+            <div class="rcard__text">
+              <h3 class="rcard__label">VIP STATUSES</h3>
+              <p class="metric"><span class="metric__n" data-count="5">5</span> <span class="metric__u">VIP statuses</span></p>
+              <p class="tag tag--box">+2 levels if you<br>are already a VIP</p>
+            </div>
+            <img class="rcard__art art--vip" src="assets/vip-c.webp" alt="" width="394" height="538" loading="lazy">
+          </article>
+        </div>
+        <article class="trace rcard rcard--tv reveal">
+          <div class="rcard__text">
+            <h3 class="rcard__label">TRADINGVIEW</h3>
+            <p class="metric"><span class="metric__n" data-count="10">10</span> <span class="metric__u">subscriptions</span></p>
+            <p class="tag">1 month each</p>
+          </div>
+          <img class="rcard__art art--tv" src="assets/laptop-c.webp" alt="" width="814" height="588" loading="lazy">
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIZE DISTRIBUTION ============ -->
+<section class="track-section" id="prizes" aria-labelledby="track-title">
+  <div class="wrap-80 split reveal">
+    <div class="split__head"><h2 class="h2" id="track-title"><span data-show="guest user joined">Trade futures — <span class="lime">increase your volume</span> — win rewards</span><span data-show="ended">How prizes were <span class="lime">awarded</span></span></h2></div>
+    <p class="body"><span data-show="guest user joined">Winners are determined by their trading volume. Prizes are awarded by place in the standings.</span><span data-show="ended">Prizes were awarded by place in the final standings, by trading volume.</span></p>
+  </div>
+  <div class="wrap-80 track-scroller">
+    <div class="track-canvas" id="track" aria-label="Prize distribution by place">
+      <svg class="track-lines" aria-hidden="true">
+        <defs>
+          <linearGradient id="cash-track" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0">
+            <stop offset="0%" stop-color="#DDF218"/><stop offset="70%" stop-color="#C9D84A"/><stop offset="100%" stop-color="#8C8CC0"/>
+          </linearGradient>
+          <filter id="track-blur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+        <path class="track-halo" filter="url(#track-blur)"/>
+        <path class="track-line track-line-cash" pathLength="1" stroke="url(#cash-track)"/>
+        <path class="track-line track-line-noncash" pathLength="1"/>
+      </svg>
+      <p class="track-group">Cash prizes</p>
+      <!-- nodes injected by app.js -->
+      <div class="track-divider" aria-hidden="true">
+        <span class="track-divider-line"></span>
+        <span class="track-divider-label cash-label">Cash</span>
+        <span class="track-divider-label noncash-label">Non-cash</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEADERBOARD ============ -->
+<section class="lb" id="leaderboard">
+  <div class="wrap-80">
+    <div class="split reveal">
+      <div class="split__head"><h2 class="h2">Leaderboard</h2></div>
+      <p class="body">Check your result and follow other participants’ progress during the promotion.</p>
+    </div>
+
+    <div class="lb__grid">
+      <div class="table-card reveal">
+        <img class="table-card__glow" src="assets/glow-sm.svg" alt="" aria-hidden="true">
+        <div class="table-card__head">
+          <div class="table-card__title">
+            <h3 class="h3"><span data-show="guest user joined">Leaderboard</span><span data-show="ended">Final standings</span></h3>
+            <p class="updated"><svg class="updated__icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>2 min ago</p>
+          </div>
+        </div>
+        <table class="table">
+          <thead><tr><th scope="col" class="c-rank">Rank</th><th scope="col">Nickname</th><th scope="col" class="c-vol">Trading volume (USDT)</th></tr></thead>
+          <tbody id="lb-body"></tbody>
+          <tbody id="lb-you" class="you-pin"></tbody>
+        </table>
+        <div class="pager">
+          <p class="pager__info" id="pg-info">Showing 1–10 of 30</p>
+          <nav class="pager__ctrl" aria-label="Leaderboard pages">
+            <button class="pg-arrow" id="pg-prev" aria-label="Previous page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="pg-seg">
+              <button class="pg-num" data-page="1" aria-label="Page 1">1</button>
+              <button class="pg-num" data-page="2" aria-label="Page 2">2</button>
+              <button class="pg-num" data-page="3" aria-label="Page 3">3</button>
+            </div>
+            <button class="pg-arrow" id="pg-next" aria-label="Next page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="lb__side">
+        <!-- Personal card: one per state -->
+        <div class="trace me-card reveal" data-show="guest">
+          <img class="me-card__img" src="assets/trophy.webp" alt="" loading="lazy">
+          <h3 class="h3">Your <span class="lime">spot</span> could be here</h3>
+          <p class="me-card__text">Log in to see your rank and trading volume.</p>
+          <button class="btn btn--primary btn--sm" data-action="login">Log in</button>
+        </div>
+
+        <div class="trace me-card reveal" data-show="user">
+          <img class="me-card__img" src="assets/trophy.webp" alt="" loading="lazy">
+          <p class="me-card__nick"><span class="user-chip__avatar" aria-hidden="true">R</span>romanenkos#8816</p>
+          <h3 class="h3">You’re not ranked yet</h3>
+          <p class="me-card__text">Join and your futures volume starts counting toward the top&nbsp;30.</p>
+          <button class="btn btn--primary btn--sm" data-action="join">Join</button>
+        </div>
+
+        <div class="trace me-card me-card--joined reveal" data-show="joined">
+          <div class="mj__head">
+            <p class="me-card__nick"><span class="user-chip__avatar" aria-hidden="true">R</span>romanenkos#8816</p>
+            <p class="updated"><svg class="updated__icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>2 min ago</p>
+          </div>
+          <div class="mj__sum">
+            <p class="mj__rank"><b data-me="rank">#18</b><span><span data-me="vol">15,240.00</span> USDT</span></p>
+            <div class="progress">
+              <p class="mj__goal"><b class="lime" id="mj-gap">1,539.61 USDT</b> to top 15 · 10 USDT</p>
+              <div class="progress__bar"><i id="mj-bar" style="--p:91%"></i><span class="progress__you" id="mj-dot" style="--p:91%"></span></div>
+            </div>
+          </div>
+          <div class="mj__actions">
+            <button type="button" class="btn btn--primary btn--sm" data-action="trade">Trade futures</button>
+            <a class="mj__link" href="#faq-3">How volume counts</a>
+          </div>
+        </div>
+
+
+        <div class="trace me-card me-card--ended reveal" data-show="ended-winner">
+          <img class="me-card__img" src="assets/trophy.webp" alt="" loading="lazy">
+          <p class="me-card__nick"><span class="user-chip__avatar" aria-hidden="true">R</span>romanenkos#8816</p>
+          <h3 class="h3">You finished <span class="lime" data-me="rank">#18</span></h3>
+          <p class="me-card__text">Prize: <b data-me="prize">VIP level 2</b></p>
+          <div class="me-badge"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.2 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="me-badge__copy"><b>Pending</b><span>Credited by 24.11.2026</span></span></div>
+          <a class="btn btn--primary btn--sm" href="https://whitebit.com/trading-competition" target="_blank" rel="noopener">All competitions</a>
+        </div>
+
+        <div class="trace me-card me-card--ended reveal" data-show="ended-participant">
+          <img class="me-card__img" src="assets/trophy.webp" alt="" loading="lazy">
+          <p class="me-card__nick"><span class="user-chip__avatar" aria-hidden="true">R</span>romanenkos#8816</p>
+          <h3 class="h3">You finished <span data-part="rank">#42</span></h3>
+          <p class="me-card__text">Thanks for trading! Only the top 30 win prizes.</p>
+          <a class="btn btn--primary btn--sm" href="https://whitebit.com/trading-competition" target="_blank" rel="noopener">All competitions</a>
+        </div>
+
+        <div class="trace me-card me-card--ended reveal" data-show="ended-guest">
+          <img class="me-card__img" src="assets/trophy.webp" alt="" loading="lazy">
+          <h3 class="h3">This tournament has ended</h3>
+          <p class="me-card__text">Took part? Log in to see your final rank and prize.</p>
+          <button type="button" class="btn btn--primary btn--sm" data-action="login">Log in</button>
+        </div>
+        <div class="trace podium-card reveal">
+          <div class="podium-card__head">
+            <h3 class="h3">Top traders</h3>
+            <p class="muted-sm">By trading volume · USDT</p>
+          </div>
+          <div class="podium" id="podium">
+            <div class="podium__col p2"><p class="podium__n">2</p><p class="podium__nick">nextlash<wbr>#5206</p><p class="podium__vol">536,035.81</p><div class="podium__bar" style="--h:150px"></div></div>
+            <div class="podium__col p1"><p class="podium__n lime">1</p><p class="podium__nick">sparktaker<wbr>#7173</p><p class="podium__vol">888,888.00</p><div class="podium__bar" style="--h:196px"></div></div>
+            <div class="podium__col p3"><p class="podium__n">3</p><p class="podium__nick">ShadowRift<wbr>#7271</p><p class="podium__vol">376,572.57</p><div class="podium__bar" style="--h:118px"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO PARTICIPATE ============ -->
+<section class="how" id="how">
+  <div class="wrap-80">
+    <div class="split reveal">
+      <div class="split__head"><h2 class="h2"><span data-show="guest user joined">How to participate</span><span data-show="ended">How prizes are credited</span></h2></div>
+    </div>
+    <ol class="steps steps--live">
+      <li class="step reveal" data-step="1">
+        <span class="step__badge"><span class="step__num">Step 1</span><span class="step__done">Done <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <h3 class="step__title">REGISTRATION</h3>
+        <p class="step__text">Sign up on WhiteBIT if you do not have an account yet.</p>
+        <button type="button" class="btn btn--primary btn--sm step__btn" data-show="guest" data-action="login" data-mode="signup">Sign up</button>
+      </li>
+      <li class="step reveal" data-step="2">
+        <span class="step__badge"><span class="step__num">Step 2</span><span class="step__done">Done <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <h3 class="step__title">VERIFICATION</h3>
+        <p class="step__text">Complete identity verification (KYC).</p>
+      </li>
+      <li class="step reveal" data-step="3">
+        <span class="step__badge"><span class="step__num">Step 3</span><span class="step__done">Done <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        <h3 class="step__title">JOIN</h3>
+        <p class="step__text">Click the Join button on this page<span data-show="guest"> (after you log in)</span> and join the tournament.</p>
+        <button class="btn btn--primary btn--sm step__btn" data-show="user" data-action="join">Join</button>
+      </li>
+      <li class="step reveal" data-step="4">
+        <span class="step__badge"><span class="step__num">Step 4</span></span>
+        <h3 class="step__title">TRADE</h3>
+        <p class="step__text">Trade futures during the promotion. Trading volume must be at least 1000 USDT.</p>
+        <p class="step__check" data-show="joined">✓ 1,000 USDT minimum reached</p>
+        <button type="button" class="btn btn--primary btn--sm step__btn" data-show="joined" data-action="trade">Trade futures</button>
+      </li>
+    </ol>
+    <ol class="steps steps--ended">
+      <li class="step" data-step="1">
+        <span class="step__badge"><span class="step__num">Step 1</span></span>
+        <h3 class="step__title">RESULTS ARE VERIFIED</h3>
+        <p class="step__text">We check the final standings by 19.11.2026.</p>
+      </li>
+      <li class="step" data-step="2">
+        <span class="step__badge"><span class="step__num">Step 2</span></span>
+        <h3 class="step__title">PRIZES ARE CREDITED</h3>
+        <p class="step__text">Cash prizes go to your WhiteBIT balance in USDT. VIP statuses are applied to your account.</p>
+      </li>
+      <li class="step" data-step="3">
+        <span class="step__badge"><span class="step__num">Step 3</span></span>
+        <h3 class="step__title">TRADINGVIEW SUBSCRIPTIONS</h3>
+        <p class="step__text">Winners receive an activation code by email.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap-80 faq__grid">
+    <div class="faq__intro reveal">
+      <h2 class="h2">FAQ</h2>
+    </div>
+    <div class="faq__list" id="faq-list"></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap-80">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="#top" aria-label="WhiteBIT, back to top"><img src="assets/logo.svg" width="150" height="29" alt="WhiteBIT"></a>
+        <p>Futures Trading Tournament<br>23.10 — 10.11.2026</p>
+      </div>
+      <nav class="footer__col" aria-label="Tournament">
+        <p class="footer__h">Tournament</p>
+        <a href="#about">About</a><a href="#prizes">Prizes</a><a href="#leaderboard">Leaderboard</a><a href="#how">How to join</a><a href="#faq">FAQ</a>
+      </nav>
+      <nav class="footer__col" aria-label="Support">
+        <p class="footer__h">Support</p>
+        <a href="https://help.whitebit.com/hc/en-gb" target="_blank" rel="noopener">Help Center</a>
+        <a href="https://help.whitebit.com/hc/en/requests/new" target="_blank" rel="noopener">Submit a request</a>
+      </nav>
+      <nav class="footer__col" aria-label="WhiteBIT">
+        <p class="footer__h">WhiteBIT</p>
+        <a href="https://whitebit.com" target="_blank" rel="noopener">Exchange</a>
+        <a href="https://blog.whitebit.com/en/news" target="_blank" rel="noopener">News</a>
+      </nav>
+      <nav class="footer__col" aria-label="Follow WhiteBIT">
+        <p class="footer__h">Follow us</p>
+        <a href="https://t.me/WhiteBIT" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://twitter.com/whitebit" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://www.instagram.com/whitebit/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2018 – 2026 whitebit.com. All rights reserved <a class="footer__dd" href="decisions/">Design decisions</a></p>
+      <p class="footer__risk">This shall not constitute investment advice, nor an invitation or recommendation to engage in any crypto asset operations. Any investment in crypto assets carries risks of total or partial loss of capital and a risk of significant volatility, potentially inappropriate for retail clients. Past financial performance is no guarantee of future performance. Risk only assets you are willing to lose. Learn more about the risks at <a href="https://help.whitebit.com/hc/en-gb" target="_blank" rel="noopener">the link</a>.</p>
+    </div>
+  </div>
+</footer>
+</div></div>
+
+<!-- ============ DEMO STATE SWITCHER ============ -->
+<div class="switcher" role="radiogroup" aria-label="Demo: user state">
+  <button type="button" class="switcher__label" aria-expanded="false" aria-describedby="sw-tip">Стани<svg class="switcher__i" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="5.1" r=".95" fill="currentColor"/></svg><span class="switcher__tip" id="sw-tip" role="tooltip">Перемикач показує, як лендинг виглядає для різних станів користувача: Not logged in (гість), Logged in (увійшов, ще не учасник), Joined (учасник), Ended (турнір завершено: Winner / Participant / Guest). Тільки перегляд, нічого не зберігається.</span></button>
+  <button role="radio" data-set-state="guest">Not logged in</button>
+  <button role="radio" data-set-state="user">Logged in</button>
+  <button role="radio" data-set-state="joined">Joined</button>
+  <button role="radio" data-set-state="ended">Ended</button>
+  <div class="switcher__sub" role="radiogroup" aria-label="Demo: ended tournament, viewed as">
+    <button role="radio" data-set-sub="winner">Winner</button>
+    <button role="radio" data-set-sub="participant">Participant</button>
+    <button role="radio" data-set-sub="guest">Guest</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
